@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web3中哪些行为看似赚钱，其实是送钱 | 避坑指南</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 自定义配置：暗黑Web3风格 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        web3: {
+                            dark: '#0D1117', // 深灰背景
+                            red: '#FF4D4F',   // 警示红
+                            gray: '#8B949E',  // 辅助灰
+                            light: '#F0F6FC', // 文字白
+                            accent: '#58A6FF' // 强调蓝
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            /* 内容渐入动画 */
+            .fade-in-section {
+                opacity: 0;
+                transform: translateY(20px);
+                transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            }
+            .fade-in-section.is-visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            /* 滚动进度条 */
+            .scroll-progress {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 3px;
+                background-color: #FF4D4F;
+                z-index: 100;
+                width: 0%;
+                transition: width 0.2s ease;
+            }
+        }
+    </style>
+</head>
+<body class="bg-web3-dark text-web3-light min-h-screen">
+    <!-- 滚动进度条 -->
+    <div class="scroll-progress"></div>
+
+    <!-- 页面容器 -->
+    <div class="container mx-auto px-4 py-10 max-w-4xl">
+        <!-- 主标题 -->
+        <h1 class="text-[clamp(1.8rem,5vw,3rem)] font-black text-web3-red mb-4">
+            Web3 中哪些行为看似赚钱，其实是送钱
+        </h1>
+        <!-- 副标题 -->
+        <h2 class="text-[clamp(1rem,3vw,1.5rem)] text-web3-gray font-semibold mb-10">
+            90% 的人一直在踩坑，还以为自己在搞投资
+        </h2>
+
+        <!-- 开头段落 -->
+        <section class="fade-in-section mb-12 text-lg leading-relaxed">
+            <p class="mb-4">
+                如果你在 Web3、币圈、链游、空投、土狗、合约里折腾超过 3 个月，<br>
+                我敢说：<span class="text-web3-red font-bold">你至少中过 3 个以上“看似赚大钱，实则纯送钱”的行为。</span>
+            </p>
+            <p>
+                不是你不够努力，<br>
+                而是你从一开始，就把“亏钱套路”当成了“致富秘籍”。<br><br>
+                下面每一条，都是无数人真金白银砸出来的教训。<br>
+                建议你慢慢看，一条一条对照自己。
+            </p>
+        </section>
+
+        <!-- 八大坑点列表 -->
+        <div class="space-y-12">
+            <!-- 坑点1 -->
+            <section class="fade-in-section bg-web3-dark/50 p-6 rounded-lg border border-web3-gray/20">
+                <h3 class="text-xl font-bold text-web3-red mb-4">1）看似：零成本撸空投，稳赚不赔</h3>
+                <p class="text-web3-gray mb-3">实则：纯纯送钱、送信息、送权限</p>
+                <p>
+                    很多人天天刷教程：多开账号、刷交互、存资金、做任务、领测试币。<br>
+                    以为空投一发就能财富自由。<br><br>
+                    <span class="font-bold">真相是：</span><br>
+                    - 99% 的空投根本不值钱<br>
+                    - 大量“交互教程”背后是盗币脚本<br>
+                    - 多开账号直接被官方拉黑<br>
+                    - 为了撸空投锁仓、转账，手续费亏一堆<br><br>
+                    <span class="text-web3-red font-bold">看上去是空投套利，实际上是时间、gas、资产全送出去。</span>
+                </p>
+            </section>
+
+            <!-- 坑点2 -->
+            <section class="fade-in-section bg-web3-dark/50 p-6 rounded-lg border border-web3-gray/20">
+                <h3 class="text-xl font-bold text-web3-red mb-4">2）看似：小资金玩合约，小赌怡情</h3>
+                <p class="text-web3-gray mb-3">实则：慢慢亏光，只是比较优雅</p>
+                <p>
+                    很多人告诉自己：我只玩小仓位，亏了也无所谓，赚一点就跑。<br><br>
+                    <span class="font-bold">真相是：</span><br>
+                    - 小仓位也会被连续止损打崩<br>
+                    - 赚 10 次小的，抵不过 1 次爆仓<br>
+                    - 平台深度、插针、延时都在吃你的钱<br>
+                    - 人一旦赚过，就不可能真正收手<br><br>
+                    <span class="text-web3-red font-bold">合约最可怕的不是爆仓，是让你觉得“自己靠本事赚过”，然后一步步把所有钱送回去。</span>
+                </p>
+            </section>
+
+            <!-- 坑点3 -->
+            <section class="fade-in-section bg-web3-dark/50 p-6 rounded-lg border border-web3-gray/20">
+                <h3 class="text-xl font-bold text-web3-red mb-4">3）看似：埋伏土狗币，百倍起步</h3>
+                <p class="text-web3-gray mb-3">实则：你埋伏的是项目方的镰刀</p>
+                <p>
+                    土狗的逻辑听起来太完美：市值低、拉盘快、冲得早就能赚。<br><br>
+                    <span class="font-bold">实际：</span><br>
+                    - 项目方一键发币，几秒上线<br>
+                    - 池子加完就准备撤池<br>
+                    - 你看到的暴涨，都是给你看的<br>
+                    - 你一买入，就是接盘<br><br>
+                    <span class="text-web3-red font-bold">土狗不是投资，是你把钱送给陌生人，还谢谢人家给了你一个暴富梦。</span>
+                </p>
+            </section>
+
+            <!-- 坑点4 -->
+            <section class="fade-in-section bg-web3-dark/50 p-6 rounded-lg border border-web3-gray/20">
+                <h3 class="text-xl font-bold text-web3-red mb-4">4）看似：链游打金、搬砖，正经赚钱</h3>
+                <p class="text-web3-gray mb-3">实则：比打工还累，比炒股还亏</p>
+                <p>
+                    链游宣传：挂机赚钱、打金变现、装备升值。<br><br>
+                    <span class="font-bold">现实：</span><br>
+                    - 前期赚一点，是为了引你加仓<br>
+                    - 币价一跌，所有收益瞬间归零<br>
+                    - 脚本封号、账号贬值、道具崩盘<br>
+                    - 一天忙到晚，收益还不够电费 gas<br><br>
+                    <span class="text-web3-red font-bold">看上去是边玩边赚，其实是用时间换贬值空气币。</span>
+                </p>
+            </section>
+
+            <!-- 坑点5 -->
+            <section class="fade-in-section bg-web3-dark/50 p-6 rounded-lg border border-web3-gray/20">
+                <h3 class="text-xl font-bold text-web3-red mb-4">5）看似：跟单大佬、跟车社区，躺赚</h3>
+                <p class="text-web3-gray mb-3">实则：你就是车里面的“肉”</p>
+                <p>
+                    很多人喜欢：跟着大佬买、跟着社区冲、跟着消息跑。<br><br>
+                    <span class="font-bold">真相非常扎心：</span><br>
+                    - 大佬提前建仓，喊单就是为了出货<br>
+                    - 社区所谓内幕，大多是传了八手的谣言<br>
+                    - 你一进场，正好帮人抬轿<br>
+                    - 赚了是别人厉害，亏了是你自己贪心<br><br>
+                    <span class="text-web3-red font-bold">真正赚钱的人，从来不会拉着陌生人一起发财。</span>
+                </p>
+            </section>
+
+            <!-- 坑点6 -->
+            <section class="fade-in-section bg-web3-dark/50 p-6 rounded-lg border border-web3-gray/20">
+                <h3 class="text-xl font-bold text-web3-red mb-4">6）看似：囤币不动，长期价值投资</h3>
+                <p class="text-web3-gray mb-3">实则：囤的是归零币、空气币、传销币</p>
+                <p>
+                    很多人被洗脑：拿住、不动、长期、穿越牛熊。<br><br>
+                    <span class="font-bold">但问题是：</span><br>
+                    - 你囤的不是比特币以太坊<br>
+                    - 是土狗、是传销币、是资金盘代币<br>
+                    - 项目方跑路、代码后门、团队消失<br>
+                    - 你所谓的长期持有，就是长期站岗<br><br>
+                    <span class="text-web3-red font-bold">不是持有就叫价值投资，拿个垃圾币不放，那叫死扛送钱。</span>
+                </p>
+            </section>
+
+            <!-- 坑点7 -->
+            <section class="fade-in-section bg-web3-dark/50 p-6 rounded-lg border border-web3-gray/20">
+                <h3 class="text-xl font-bold text-web3-red mb-4">7）看似：借贷、杠杆、套保，高级玩法</h3>
+                <p class="text-web3-gray mb-3">实则：一次黑天鹅，直接清盘归零</p>
+                <p>
+                    很多人觉得：我会用杠杆、会套保、会借贷，我很专业。<br><br>
+                    <span class="font-bold">现实：</span><br>
+                    - 行情极端波动，直接触发清算<br>
+                    - 合约、借贷、机枪池连环爆<br>
+                    - 你以为在避险，其实在放大风险<br>
+                    - 赚的时候慢，亏的时候一秒清光<br><br>
+                    <span class="text-web3-red font-bold">金融工具不帮你赚钱，只会放大你的贪婪和错误。</span>
+                </p>
+            </section>
+
+            <!-- 坑点8 -->
+            <section class="fade-in-section bg-web3-dark/50 p-6 rounded-lg border border-web3-gray/20">
+                <h3 class="text-xl font-bold text-web3-red mb-4">8）看似：打新、IDO、IEO，一级市场吃肉</h3>
+                <p class="text-web3-gray mb-3">实则：你吃的是土，别人吃的是肉</p>
+                <p>
+                    普通人能参与的打新：<br>
+                    - 名额少<br>
+                    - 抢不到<br>
+                    - 抢到的大多是垃圾<br>
+                    - 上线即破发，开盘就砸盘<br><br>
+                    真正赚钱的额度，根本轮不到普通散户。<br><br>
+                    <span class="text-web3-red font-bold">你以为你在一级市场吃肉，其实你只是去接盘的。</span>
+                </p>
+            </section>
+        </div>
+
+        <!-- 中段警示 -->
+        <section class="fade-in-section mt-16 mb-12 text-lg leading-relaxed">
+            <p class="mb-4">
+                看到这里，你可能已经发现：<br>
+                <span class="text-web3-red font-bold text-xl">你过去 80% 的操作，都不是在投资，而是在送钱。</span>
+            </p>
+            <p>
+                但最可怕的不是亏过钱，<br>
+                而是你继续用同样的逻辑，<br>
+                在下一个项目里重复亏钱。
+            </p>
+        </section>
+
+        <!-- 正确做法 -->
+        <section class="fade-in-section bg-web3-accent/10 p-8 rounded-lg border border-web3-accent/30 mb-12">
+            <h3 class="text-xl font-bold text-web3-accent mb-6">哪些行为才是真赚钱，不是送钱？（看到最后才给）</h3>
+            <ul class="list-disc list-inside space-y-3 pl-4 text-lg">
+                <li>只玩主流资产，不碰小币土狗</li>
+                <li>不用杠杆，不合约，不赌命</li>
+                <li>不撸不明空投，不点陌生链接</li>
+                <li>不懂的东西一概不碰</li>
+                <li>赚自己认知内的钱</li>
+                <li>保住本金，比暴富更重要</li>
+            </ul>
+            <p class="mt-6 text-web3-accent font-bold text-xl text-center">
+                Web3 里最大的赚钱，就是先不送钱。
+            </p>
+        </section>
+
+        <!-- 结尾 -->
+        <section class="fade-in-section text-center text-lg leading-relaxed">
+            <p class="mb-4">
+                你可以现在就关掉页面，继续以前的玩法。<br>
+                也可以记住今天这一页，<br>
+                把上面所有“送钱行为”全部戒掉。
+            </p>
+            <p class="text-web3-red font-bold">
+                很多时候，<br>
+                你不需要学会怎么暴富，<br>
+                你只需要别再把钱送给别人。
+            </p>
+        </section>
+
+        <!-- 底部版权 -->
+        <div class="mt-16 text-center text-web3-gray/60 text-sm">
+            <p>Web3 避坑指南 · 投资有风险，入市需谨慎</p>
+        </div>
+    </div>
+
+    <!-- JavaScript：滚动动画和进度条 -->
+    <script>
+        // 滚动进度条
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.querySelector('.scroll-progress').style.width = `${scrollPercent}%`;
+        });
+
+        // 内容渐入动画
+        const fadeElements = document.querySelectorAll('.fade-in-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
